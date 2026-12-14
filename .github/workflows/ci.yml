@@ -1,0 +1,24 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: ruff check .
+      - run: pytest -v
+  dag-test-and-image:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t air-quality-pipeline .
+      - name: DAG test di dalam image
+        run: >
+          docker run --rm -v "$PWD:/opt/airflow/project:ro" -w /opt/airflow/project
+          -e PYTHONPATH=/opt/airflow/project --entrypoint bash air-quality-pipeline
+          -c "airflow db migrate && python -m pytest tests/dags -v -p no:cacheprovider"
