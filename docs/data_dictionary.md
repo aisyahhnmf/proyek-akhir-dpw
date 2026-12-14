@@ -5,7 +5,7 @@
 | Sumber | https://open-meteo.com/en/docs/air-quality-api |
 | Penerbit | Open-Meteo, dengan data model CAMS (Copernicus) |
 | Lisensi | CC BY 4.0, wajib atribusi Open-Meteo dan CAMS |
-| Tanggal akses | ISI tanggal saat pipeline dijalankan |
+| Tanggal akses | 14 Desember 2026 |
 | Periode | 2025-01-01 s.d. H-1 |
 | Unit observasi | Satu kota, satu jam |
 | Keterbatasan | Hasil model global (sekitar 45 km), bukan sensor lapangan; satu titik koordinat per kota |
