@@ -1,4 +1,7 @@
 # Laporan Akhir: Pipeline Kualitas Udara Lima Kota
+> Catatan: angka di laporan ini berasal dari run 14 Desember 2026 (data 1 Januari 2025 s.d. 13 Desember 2026, 85.440 baris).
+> File `reports/hasil_analisis.md` dan grafiknya dibuat ulang otomatis setiap kali pipeline dijalankan, sehingga angkanya
+> bisa sedikit berbeda karena data harian bertambah (watermark mengambil data baru).
 
 ## 1. Masalah dan pertanyaan analitik
 Kota mana yang memiliki PM2.5 tertinggi, bagaimana polanya, dan dapatkah rata-rata PM2.5 besok diprediksi?
